@@ -69,13 +69,13 @@ def get_session_name():
 
 
 def get_mode_value(mode_label):
-    if mode_label == "Distro":
+    if mode_label == "By Distro":
         return get_distro_name()
-    if mode_label == "Kernel name":
+    if mode_label == "By Kernel":
         return get_kernel_name()
-    if mode_label == "Session":
+    if mode_label == "By Session":
         return get_session_name()
-    return "Linux"
+    return get_distro_name()
 
 
 def is_sober_running():

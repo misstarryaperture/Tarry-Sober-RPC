@@ -38,6 +38,10 @@ class SoberRPCClient:
         return self._connected
 
     def connect(self, client_id):
+        client_id = (client_id or "").strip()
+        if not client_id or not client_id.isdigit():
+            return False, "invalid discord application id"
+
         with self._lock:
             if self._connected and self._client_id == client_id:
                 return True, "Connected"
@@ -70,17 +74,21 @@ class SoberRPCClient:
         if not ok:
             return False, msg
 
+        on_line = f"On {mode_value}" if mode_value else "On.."
+
         if activity.get("in_game"):
             details = f"Playing {activity['name']}"
-            state = f"{mode_label}: {mode_value}"
+            state = on_line
             large_image = activity.get("icon_url") or "sober"
             large_text = activity["name"]
+            small_text = on_line
             signature = ("in_game", activity.get("place_id"), mode_label, mode_value)
         else:
             details = "Inactive"
-            state = f"{mode_label}: {mode_value}"
+            state = on_line
             large_image = "sober"
             large_text = "Not in a game"
+            small_text = on_line
             signature = ("inactive", None, mode_label, mode_value)
 
         with self._lock:
@@ -94,6 +102,7 @@ class SoberRPCClient:
                 "start": self._session_start,
                 "large_image": large_image,
                 "large_text": large_text[:128],
+                "small_text": small_text[:128],
             }
 
             try:

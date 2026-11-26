@@ -67,6 +67,7 @@ class TarrySoberWindow(Adw.ApplicationWindow):
         main_box.append(header_box)
 
         group = Adw.PreferencesGroup()
+        group.set_description("Paste your Discord Developer Portal Application ID below")
         main_box.append(group)
 
         self.app_id_entry = Adw.EntryRow()
@@ -77,9 +78,9 @@ class TarrySoberWindow(Adw.ApplicationWindow):
         group.add(self.app_id_entry)
 
         options = Gtk.StringList.new([
-            "By distro name",
-            "By Kernel name",
-            "By session name",
+            "By Distro",
+            "By Kernel",
+            "By Session",
         ])
 
         self.mode_dropdown = Adw.ComboRow()
@@ -106,7 +107,7 @@ class TarrySoberWindow(Adw.ApplicationWindow):
 
     def _get_selected_mode(self):
         selected_item = self.mode_dropdown.get_selected_item()
-        return selected_item.get_string() if selected_item else "By distro name"
+        return selected_item.get_string() if selected_item else "By Distro"
 
     def _on_config_changed(self, _entry):
         save_config(self.app_id_entry.get_text(), self.mode_dropdown.get_selected())
@@ -158,7 +159,7 @@ class TarrySoberWindow(Adw.ApplicationWindow):
         if button.get_active():
             app_id = self.app_id_entry.get_text().strip()
             if not app_id:
-                self.small_label.set_label("Enter a Discord Application ID first")
+                self.small_label.set_label("hi there..")
                 button.set_active(False)
                 return
 
@@ -196,7 +197,7 @@ class TarrySoberWindow(Adw.ApplicationWindow):
             application_icon="application-x-executable",
             developer_name="TarryAperture",
             version="0.0.1",
-            website="https://org.misstarryaperture.soberdiscordrpc",
+            website="https://github.com/misstarryaperture/Tarry-Sober-RPC",
             comments="A rpc for sober",
         )
         about.present(self)
